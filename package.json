@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "better-sqlite3": "^11.6.0",
@@ -17,7 +17,7 @@
     "xss": "^1.0.15"
   },
   "devDependencies": {
-    "eslint": "^8",
-    "eslint-config-next": "14.0.3"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.5"
   }
 }
