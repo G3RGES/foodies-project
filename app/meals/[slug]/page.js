@@ -4,7 +4,8 @@ import { getMeal } from "@/lib/meals";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
-  const meal = getMeal(params.slug);
+  const { slug } = await params;
+  const meal = getMeal(slug);
 
   if (!meal) {
     notFound();
@@ -16,14 +17,15 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function MealPage({ params }) {
-  const meal = getMeal(params.slug);
+export default async function MealPage({ params }) {
+  const { slug } = await params;
+  const meal = getMeal(slug);
 
   if (!meal) {
     notFound();
   }
 
-  meal.instructions = meal.instructions.replace(/\n/g, "<br />");
+  const instructions = meal.instructions.replace(/\n/g, "<br />");
 
   return (
     <>
@@ -44,7 +46,7 @@ export default function MealPage({ params }) {
         <p
           className={classes.instructions}
           dangerouslySetInnerHTML={{
-            __html: meal.instructions,
+            __html: instructions,
           }}
         ></p>
       </main>
